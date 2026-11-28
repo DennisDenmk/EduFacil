@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<featureModel>
+	<properties/>
+	<struct>
+		<and abstract="true" mandatory="true" name="EduFacil">
+			<feature mandatory="true" name="Usuarios"/>
+			<feature mandatory="true" name="Cursos"/>
+			<feature mandatory="true" name="Contenido"/>
+			<feature mandatory="true" name="Evaluaciones"/>
+			<feature mandatory="true" name="Calificaciones"/>
+			<feature mandatory="true" name="Notificaciones"/>
+			<or abstract="true" mandatory="true" name="Autenticacion">
+				<feature name="Local"/>
+				<feature name="Google"/>
+			</or>
+			<alt abstract="true" mandatory="true" name="Despliegue">
+				<feature name="Nube"/>
+				<feature name="ServidorPropio"/>
+			</alt>
+			<alt name="Pagos">
+				<feature name="Tarjeta"/>
+				<feature name="PayPal"/>
+			</alt>
+			<alt name="Reportes">
+				<feature name="Basicos"/>
+				<feature name="Avanzados"/>
+			</alt>
+			<feature name="Videoclases"/>
+			<feature name="Foros"/>
+			<feature name="Gamificacion"/>
+			<feature name="Certificados"/>
+		</and>
+	</struct>
+	<constraints>
+		<rule>
+			<imp>
+				<var>Videoclases</var>
+				<var>Nube</var>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>ServidorPropio</var>
+				<not>
+					<var>Pagos</var>
+				</not>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>Gamificacion</var>
+				<var>Reportes</var>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>Certificados</var>
+				<var>Reportes</var>
+			</imp>
+		</rule>
+		<rule>
+			<imp>
+				<var>Avanzados</var>
+				<var>Nube</var>
+			</imp>
+		</rule>
+	</constraints>
+</featureModel>
